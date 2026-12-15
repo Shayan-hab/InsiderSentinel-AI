@@ -1,0 +1,90 @@
+# InsiderSentinel-AI default configuration
+# Environment variables override these values when present.
+
+app:
+  name: InsiderSentinel-AI
+  data_mode: synthetic  # synthetic | cert
+  log_level: INFO
+
+ml:
+  device: cpu
+  sequence_length: 32
+  batch_size: 64
+  embedding_dim: 64
+  hidden_dim: 128
+  num_heads: 4
+  num_encoder_layers: 2
+  num_decoder_layers: 2
+  lstm_layers: 2
+  dropout: 0.1
+  learning_rate: 0.001
+  epochs: 20
+  early_stopping_patience: 5
+  transformer_weight: 0.5
+  lstm_weight: 0.5
+  anomaly_threshold: 0.75
+  min_baseline_events: 50
+  checkpoint_dir: ml/checkpoints
+
+risk:
+  low: 0.40
+  medium: 0.60
+  high: 0.80
+  critical: 0.92
+
+flink:
+  simulation_mode: true
+  parallelism: 2
+  tumbling_window_minutes: 15
+  sliding_window_minutes: 60
+  sliding_window_slide_minutes: 15
+  allowed_lateness_minutes: 5
+
+elasticsearch:
+  index_prefix: ueba
+  indices:
+    - employee-events
+    - behavioral-features
+    - anomaly-alerts
+    - employee-baselines
+    - security-investigations
+
+features:
+  authentication:
+    - login_frequency
+    - failed_login_frequency
+    - login_hour
+    - weekend_login_frequency
+    - unusual_login_time
+    - unique_devices
+  file:
+    - files_accessed
+    - sensitive_files_accessed
+    - bulk_download_score
+    - unseen_directory_access
+  usb:
+    - usb_connection_frequency
+    - usb_after_hours
+    - files_transferred
+    - transfer_volume
+  email:
+    - outbound_email_frequency
+    - external_recipient_frequency
+    - attachment_volume
+    - after_hours_email
+  developer:
+    - repo_access_frequency
+    - unusual_repo_access
+    - git_after_hours
+    - activity_change_score
+  cross_domain:
+    - activity_frequency_change
+    - baseline_deviation
+    - after_hours_activity
+    - sudden_behavior_change
+
+synthetic:
+  num_employees: 50
+  days: 30
+  anomaly_employee_ratio: 0.12
+  seed: 42

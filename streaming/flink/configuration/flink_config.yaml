@@ -1,0 +1,11 @@
+# PyFlink job configuration for InsiderSentinel-AI
+parallelism: 2
+tumbling_window_minutes: 15
+sliding_window_minutes: 60
+sliding_window_slide_minutes: 15
+allowed_lateness_minutes: 5
+checkpoint_interval_ms: 60000
+simulation_mode: true
+elasticsearch_url: http://elasticsearch:9200
+index_prefix: ueba
+source_path: /data/events.jsonl

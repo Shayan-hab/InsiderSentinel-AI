@@ -1,0 +1,79 @@
+{
+  "employee-events": {
+    "mappings": {
+      "properties": {
+        "event_id": { "type": "keyword" },
+        "timestamp": { "type": "date" },
+        "employee_id": { "type": "keyword" },
+        "department": { "type": "keyword" },
+        "event_type": { "type": "keyword" },
+        "resource": { "type": "text", "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } } },
+        "action": { "type": "keyword" },
+        "device_id": { "type": "keyword" },
+        "ip_address": { "type": "ip", "ignore_malformed": true },
+        "source": { "type": "keyword" },
+        "data_mode": { "type": "keyword" },
+        "is_malicious": { "type": "boolean" },
+        "scenario_id": { "type": "keyword" },
+        "metadata": { "type": "object", "enabled": true }
+      }
+    }
+  },
+  "behavioral-features": {
+    "mappings": {
+      "properties": {
+        "employee_id": { "type": "keyword" },
+        "window_start": { "type": "date" },
+        "window_end": { "type": "date" },
+        "features": { "type": "object", "enabled": true },
+        "data_mode": { "type": "keyword" }
+      }
+    }
+  },
+  "anomaly-alerts": {
+    "mappings": {
+      "properties": {
+        "alert_id": { "type": "keyword" },
+        "employee_id": { "type": "keyword" },
+        "department": { "type": "keyword" },
+        "timestamp": { "type": "date" },
+        "anomaly_score": { "type": "float" },
+        "risk_level": { "type": "keyword" },
+        "detection_model": { "type": "keyword" },
+        "anomaly_category": { "type": "keyword" },
+        "status": { "type": "keyword" },
+        "explanation": { "type": "text" },
+        "data_mode": { "type": "keyword" },
+        "contributing_features": { "type": "object", "enabled": true },
+        "notes": { "type": "object", "enabled": true },
+        "status_history": { "type": "object", "enabled": true }
+      }
+    }
+  },
+  "employee-baselines": {
+    "mappings": {
+      "properties": {
+        "employee_id": { "type": "keyword" },
+        "department": { "type": "keyword" },
+        "reliable": { "type": "boolean" },
+        "cold_start": { "type": "boolean" },
+        "event_count": { "type": "integer" },
+        "updated_at": { "type": "date" },
+        "feature_means": { "type": "object", "enabled": true }
+      }
+    }
+  },
+  "security-investigations": {
+    "mappings": {
+      "properties": {
+        "investigation_id": { "type": "keyword" },
+        "alert_id": { "type": "keyword" },
+        "employee_id": { "type": "keyword" },
+        "status": { "type": "keyword" },
+        "created_at": { "type": "date" },
+        "updated_at": { "type": "date" },
+        "notes": { "type": "object", "enabled": true }
+      }
+    }
+  }
+}
