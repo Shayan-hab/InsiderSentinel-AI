@@ -1,0 +1,26 @@
+# Normalize text files
+* text=auto eol=lf
+
+# Source languages (counted by GitHub Linguist)
+*.py linguist-language=Python
+*.ts linguist-language=TypeScript
+*.tsx linguist-language=TypeScript
+*.js linguist-language=JavaScript
+*.css linguist-language=CSS
+*.html linguist-language=HTML
+*.ipynb linguist-language=Jupyter Notebook
+Dockerfile linguist-language=Dockerfile
+*.dockerfile linguist-language=Dockerfile
+
+# Docs / config — keep detectable but not dominating language bar
+*.md linguist-documentation
+docs/** linguist-documentation
+LICENSE linguist-documentation
+*.yaml linguist-detectable=true
+*.yml linguist-detectable=true
+
+# Lockfiles / generated
+frontend/package-lock.json linguist-generated=true
+*.pt linguist-vendored
+*.pth linguist-vendored
+*.joblib linguist-vendored
